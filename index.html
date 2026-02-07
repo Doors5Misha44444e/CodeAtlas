@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAtlas - Навігуй у світі коду</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="min-h-screen">
+    =
+    <header class="glassmorphism p-4 md:p-6 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                <h1 class="text-2xl md:text-3xl font-bold neon-text">CodeAtlas</h1>
+                <div class="relative">
+                    <input type="text" id="searchBar" placeholder="Пошук мов, синтаксису..." 
+                           class="glassmorphism px-4 py-2 pl-10 w-64 focus:w-80 transition-all duration-300 outline-none">
+                    <svg class="w-5 h-5 absolute left-3 top-2.5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <div class="flex gap-2" id="languageSwitcher">
+                    <button class="lang-btn px-3 py-1 rounded neon-glow bg-violet-600 hover:bg-violet-700 transition-all" data-lang="javascript">JS</button>
+                    <button class="lang-btn px-3 py-1 rounded glassmorphism hover:bg-violet-700 transition-all" data-lang="python">Python</button>
+                    <button class="lang-btn px-3 py-1 rounded glassmorphism hover:bg-violet-700 transition-all" data-lang="cpp">C++</button>
+                    <button class="lang-btn px-3 py-1 rounded glassmorphism hover:bg-violet-700 transition-all" data-lang="java">Java</button>
+                </div>
+                <button id="themeToggle" class="glassmorphism p-2 rounded hover-neon">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+ =
+    <section class="text-center py-16 px-4">
+        <h2 class="text-4xl md:text-6xl font-bold mb-4">
+            Навігуй у <span class="neon-text">світі коду</span>
+        </h2>
+        <p class="text-lg md:text-xl text-gray-400 max-w-2xl mx-auto">
+            Досліджуй мови програмування, вивчай синтаксис та навчайся на інтерактивних прикладах в реальному часі.
+        </p>
+    </section>
+
+    
+    <div class="max-w-7xl mx-auto px-4 pb-16">
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+          
+            <div class="lg:col-span-1">
+                <div class="glassmorphism p-6 sticky top-24">
+                    <h3 class="text-xl font-semibold mb-4 neon-text">Дослідник мов</h3>
+                    <div class="space-y-3" id="languageList">
+                        <div class="lang-item p-3 rounded glassmorphism hover-neon cursor-pointer" data-lang="javascript">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">JavaScript</span>
+                                <div class="flex gap-1">
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">☆</span>
+                                    <span class="difficulty-star">☆</span>
+                                    <span class="difficulty-star">☆</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lang-item p-3 rounded glassmorphism hover-neon cursor-pointer" data-lang="python">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Python</span>
+                                <div class="flex gap-1">
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">☆</span>
+                                    <span class="difficulty-star">☆</span>
+                                    <span class="difficulty-star">☆</span>
+                                    <span class="difficulty-star">☆</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lang-item p-3 rounded glassmorphism hover-neon cursor-pointer" data-lang="cpp">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">C++</span>
+                                <div class="flex gap-1">
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">☆</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="lang-item p-3 rounded glassmorphism hover-neon cursor-pointer" data-lang="java">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Java</span>
+                                <div class="flex gap-1">
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">★</span>
+                                    <span class="difficulty-star">☆</span>
+                                    <span class="difficulty-star">☆</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            
+            <div class="lg:col-span-3">
+                <div class="glassmorphism p-6">
+                    <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 gap-4">
+                        <h3 class="text-xl font-semibold neon-text">Інтерактивний кодовий майданчик</h3>
+                        <div class="flex gap-2">
+                            <button id="runCode" class="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded transition-all hover-neon">
+                                ▶ Запустити код
+                            </button>
+                            <button id="analyzeSyntax" class="px-4 py-2 bg-violet-600 hover:bg-violet-700 rounded transition-all hover-neon">
+                                Аналіз синтаксису
+                            </button>
+                            <button id="autoFormat" class="px-4 py-2 bg-green-600 hover:bg-green-700 rounded transition-all hover-neon">
+                                Автоформат
+                            </button>
+                        </div>
+                    </div>
+
+                    
+                    <div class="flex gap-2 mb-4">
+                        <div class="line-number text-right pr-2 code-font text-sm" id="lineNumbers">1</div>
+                        <textarea id="codeEditor" 
+                                  class="flex-1 glassmorphism p-4 code-font text-sm resize-none outline-none" 
+                                  rows="12" 
+                                  placeholder="// Напиши свій код тут...">// Ласкаво просимо до CodeAtlas!
+function fibonacci(n) {
+    if (n <= 1) return n;
+    return fibonacci(n - 1) + fibonacci(n - 2);
+}
+
+console.log('Число Фібоначчі для 10:', fibonacci(10));</textarea>
+                    </div>
+
+                    <div class="glassmorphism p-4">
+                        <h4 class="text-sm font-semibold mb-2 text-gray-400">Вивід консолі</h4>
+                        <div id="consoleOutput" class="console-output code-font text-sm"></div>
+                    </div>
+                </div>
+
+               
+                <div class="glassmorphism p-6 mt-6">
+                    <h3 class="text-xl font-semibold mb-4 neon-text">CodeGuide AI</h3>
+                    <div class="flex items-start gap-3">
+                        <div class="w-8 h-8 rounded-full bg-violet-600 flex items-center justify-center flex-shrink-0">
+                            <span class="text-sm font-bold">AI</span>
+                        </div>
+                        <div class="flex-1">
+                            <div id="codeGuideContent" class="text-sm leading-relaxed">
+                                <span class="typing-effect">Аналізую твій код, щоб надати пояснення та поради...</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
